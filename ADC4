@@ -1,0 +1,75 @@
+#task1
+Start at A
+Go to C
+From C go to B
+From B go to E
+From E go to G
+From G go to F
+Backtrack and visit D
+
+#task2
+Visit A → add C, B, D
+Visit C → no new nodes
+Visit B → add E, G
+Visit D → no new nodes
+Visit E → add F
+Visit G → no new nodes
+Visit F → no new nodes
+
+A → C → B → D → E → G → F
+
+#task3
+from collections import deque
+
+graph = {
+    'A': ['C', 'B', 'D'],
+    'B': ['A', 'C', 'E', 'G'],
+    'C': ['A', 'B', 'D'],
+    'D': ['C', 'A'],
+    'E': ['G', 'F', 'B'],
+    'F': ['G', 'E'],
+    'G': ['F', 'B']
+}
+
+# DFS
+def dfs(graph, node, visited=None):
+    if visited is None:
+        visited = []
+    visited.append(node)
+
+    for neighbor in graph[node]:
+        if neighbor not in visited:
+            dfs(graph, neighbor, visited)
+
+    return visited
+
+# BFS
+def bfs(graph, start):
+    visited = [start]
+    queue = deque([start])
+
+    while queue:
+        node = queue.popleft()
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.append(neighbor)
+                queue.append(neighbor)
+
+    return visited
+
+print(dfs(graph, 'A'))
+print(bfs(graph, 'A'))
+
+#task4
+#path1
+Edinburgh → Perth → Dundee  
+100 + 60 = 160
+#path2
+Edinburgh → Stirling → Perth → Dundee  
+50 + 40 + 60 = 150
+#path3
+Edinburgh → Glasgow → Stirling → Perth → Dundee  
+70 + 50 + 40 + 60 = 220
+#final path 
+Shortest path: Edinburgh → Stirling → Perth → Dundee  
+Distance: 150
